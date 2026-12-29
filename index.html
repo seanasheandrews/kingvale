@@ -376,6 +376,20 @@ body.camera-fullscreen-active { overflow: hidden; }
     margin-bottom: 0;
   }
 }
+  html,
+body {
+  background: #060606 !important;
+  background-color: #060606 !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #060606;
+  pointer-events: none;
+}
 </style>
 </head>
 
