@@ -222,15 +222,18 @@ body.camera-fullscreen-active { overflow: hidden; }
 }
 
 
-/* MOBILE LAYOUT */
+/* ==========================================
+   MOBILE LAYOUT
+   ========================================== */
 
 @media(max-width: 700px) {
 
   html {
     width: 100%;
-    height: 100%;
     min-height: 100%;
-    overflow: hidden;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
     background: #070707 !important;
   }
 
@@ -238,12 +241,13 @@ body.camera-fullscreen-active { overflow: hidden; }
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
     margin: 0;
-    padding: 8px 10px;
-    overflow: hidden;
+    padding: 8px 10px 12px;
+    overflow-x: hidden;
+    overflow-y: visible;
     background: #070707 !important;
   }
 
@@ -272,7 +276,7 @@ body.camera-fullscreen-active { overflow: hidden; }
   .directions {
     display: flex;
     flex-direction: column;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     width: 100%;
     max-width: none;
     min-width: 0;
@@ -285,7 +289,7 @@ body.camera-fullscreen-active { overflow: hidden; }
   .directions section {
     display: flex;
     flex-direction: column;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     width: 100%;
     min-width: 0;
     min-height: 0;
@@ -303,7 +307,7 @@ body.camera-fullscreen-active { overflow: hidden; }
   .directions section > div[id] {
     display: flex;
     flex-direction: column;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     width: 100%;
     min-width: 0;
     min-height: 0;
@@ -313,11 +317,11 @@ body.camera-fullscreen-active { overflow: hidden; }
   .sign {
     display: flex;
     flex-direction: column;
-    flex: 1 1 0;
+    flex: 0 0 auto;
     width: 100%;
     min-width: 0;
     min-height: 0;
-    margin: 0;
+    margin: 0 0 12px;
   }
 
   .camera-heading {
@@ -333,7 +337,7 @@ body.camera-fullscreen-active { overflow: hidden; }
 
   .board-frame {
     display: flex;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     width: 100%;
     min-width: 0;
     min-height: 0;
@@ -343,12 +347,12 @@ body.camera-fullscreen-active { overflow: hidden; }
 
   .camera-frame {
     position: relative;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     width: 100%;
-    height: 100%;
+    height: auto;
     min-width: 0;
     min-height: 0;
-    aspect-ratio: auto;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
   }
 
@@ -376,6 +380,12 @@ body.camera-fullscreen-active { overflow: hidden; }
     margin-bottom: 0;
   }
 }
+
+
+/* ==========================================
+   PAGE BACKGROUND
+   ========================================== */
+
 html,
 body {
   background: #070707 !important;
@@ -526,11 +536,15 @@ function createCamera(camera) {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && fallbackFullscreen) exitFallbackFullscreen();
+    if (event.key === "Escape" && fallbackFullscreen) {
+      exitFallbackFullscreen();
+    }
   });
 
   document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement) fallbackFullscreen = false;
+    if (!document.fullscreenElement) {
+      fallbackFullscreen = false;
+    }
   });
 
   let player = null;
@@ -551,7 +565,9 @@ function createCamera(camera) {
   function showLoading() {
     loadingBox.textContent = "Loading...";
     loading.style.display = "flex";
-    if (player && !player.isDisposed()) player.el().style.opacity = "0";
+    if (player && !player.isDisposed()) {
+      player.el().style.opacity = "0";
+    }
     video.style.opacity = "0";
   }
 
